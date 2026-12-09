@@ -2,7 +2,8 @@
 """Profile README images (stdlib only).
 
   build.py                         cards + activity graph into assets/ (daily workflow)
-  build.py status online|offline THEME_DIR OUT_DIR   fastfetch header for the `status` branch (laptop)
+  build.py status online|offline THEME_DIR OUT_DIR [SONG]   fastfetch header for the `status` branch
+                                   (laptop); SONG is "artist<TAB>title" from playerctl
   build.py stale OUT_DIR           mark the header offline if the laptop stopped reporting (workflow)
 """
 import base64
@@ -113,11 +114,16 @@ def picture():
     return None
 
 
-def hero(t, online, seen):
+def hero(t, online, seen, song=None):
     """The kitty window running fastfetch, in theme t, with the online / last-seen status."""
     c, fg = t["c"], t["fg"]
     lh, cw, t0 = 19, 7.82, 1.4
-    rows = 2 + len(FASTFETCH) + 3  # title, separator, modules, break, 2 colour rows
+    mods = list(FASTFETCH)
+    if online and song:  # fastfetch's own Media module format: "title - artist"
+        artist, title = song
+        text = f"{title} - {artist}" if artist else title
+        mods.append(("Media", text if len(text) <= 70 else text[:69] + "…"))
+    rows = 2 + len(mods) + 3  # title, separator, modules, break, 2 colour rows
     img = picture()
     pw = rows * 2 * cw if img else 0  # fastfetch sizes the picture in cells: height = lines, width = 2x
     ix = 28 + (pw + 3 * cw if img else 0)
@@ -156,12 +162,20 @@ def hero(t, online, seen):
     out.append(line(0, f'<text x="{ix:.1f}" y="{y(0)}" font-weight="700"><tspan fill="{c[13]}">sengqt</tspan>'
                        f'<tspan fill="{fg}">@</tspan><tspan fill="{c[13]}">sengqt</tspan></text>'))
     out.append(line(1, f'<text x="{ix:.1f}" y="{y(1)}" fill="{fg}">-------------</text>'))
-    for i, (k, v) in enumerate(FASTFETCH, start=2):
+    for i, (k, v) in enumerate(mods, start=2):
         out.append(line(i, f'<text x="{ix:.1f}" y="{y(i)}"><tspan fill="{c[9]}" font-weight="700">{esc(k)}</tspan>'
                            f'<tspan fill="{fg}">: {esc(v)}</tspan></text>'))
-    blocks = "".join(f'<rect x="{ix + col*3*cw:.1f}" y="{y(len(FASTFETCH) + 3 + r) - 13}" width="{3*cw:.1f}" '
+        if k == "Media":  # little equalizer after the song
+            x0 = ix + (len(k) + 2 + len(v) + 2) * cw
+            out.append(line(i, "".join(
+                f'<rect x="{x0 + b*5:.1f}" y="{y(i)-11}" width="3" height="11" fill="{c[10]}">'
+                f'<animate attributeName="height" values="{hv}" dur="{.8 + b*.17:.2f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="y" values="{";".join(str(y(i) - int(h)) for h in hv.split(";"))}" '
+                f'dur="{.8 + b*.17:.2f}s" repeatCount="indefinite"/></rect>'
+                for b, hv in enumerate(["3;11;5;9;3", "8;3;11;4;8", "5;9;3;11;5", "10;4;8;3;10"]))))
+    blocks = "".join(f'<rect x="{ix + col*3*cw:.1f}" y="{y(len(mods) + 3 + r) - 13}" width="{3*cw:.1f}" '
                      f'height="{lh}" fill="{c[r*8+col]}"/>' for r in range(2) for col in range(8))
-    out.append(line(len(FASTFETCH) + 3, blocks))
+    out.append(line(len(mods) + 3, blocks))
     py = H - 20
     out += [f'<g class="f" style="animation-delay:{t0+1.8:.2f}s"><text x="28" y="{py}" fill="{fg}">{prompt}</text></g>',
             f'<rect x="{28+len(prompt)*cw:.1f}" y="{py-12}" width="8" height="15" fill="{fg}" fill-opacity="0">'
@@ -171,13 +185,13 @@ def hero(t, online, seen):
     return "\n".join(out)
 
 
-def write_status(out_dir, theme, online, ts):
+def write_status(out_dir, theme, online, ts, song=None):
     seen = dt.datetime.fromtimestamp(ts).astimezone().strftime("%-d %b %H:%M %Z")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "hero.svg"), "w") as f:
-        f.write(hero(theme, online, seen) + "\n")
+        f.write(hero(theme, online, seen, song) + "\n")
     with open(os.path.join(out_dir, "state.json"), "w") as f:
-        json.dump({"theme": theme, "online": online, "ts": ts, "seen": seen}, f)
+        json.dump({"theme": theme, "online": online, "ts": ts, "seen": seen, "song": song}, f)
 
 
 def is_stale(state, now):
@@ -309,9 +323,10 @@ def status_main(args):
             write_status(args[1], state["theme"], False, state["ts"])
             print("changed")
         return
-    if len(args) != 4 or args[1] not in ("online", "offline"):
+    if len(args) not in (4, 5) or args[1] not in ("online", "offline"):
         sys.exit(__doc__)
-    write_status(args[3], read_theme(args[2]), args[1] == "online", dt.datetime.now().timestamp())
+    song = tuple(args[4].split("\t", 1)) if len(args) == 5 and "\t" in args[4] else None
+    write_status(args[3], read_theme(args[2]), args[1] == "online", dt.datetime.now().timestamp(), song)
 
 
 if __name__ == "__main__":

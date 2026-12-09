@@ -1,9 +1,9 @@
 [Unit]
-Description=Check theme / heartbeat for the GitHub profile header every 2 min
+Description=Check theme / heartbeat for the GitHub profile header every minute
 
 [Timer]
 OnBootSec=1min
-OnUnitActiveSec=2min
+OnUnitActiveSec=1min
 
 [Install]
 WantedBy=timers.target
