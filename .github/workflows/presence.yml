@@ -1,0 +1,26 @@
+name: presence check
+
+# The laptop pushes a heartbeat every 10 min; if it vanished without saying "offline", say it here.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: mark offline if stale
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch -q origin status || exit 0
+          mkdir st && git archive origin/status | tar -x -C st
+          [ "$(python3 -I scripts/build.py stale st)" = changed ] || exit 0
+          cd st && git init -q -b status && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "offline (no heartbeat)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" status

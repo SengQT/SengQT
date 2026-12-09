@@ -1,0 +1,7 @@
+[Unit]
+Description=Publish GitHub profile header (theme + online)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/SengQT/scripts/presence.sh online

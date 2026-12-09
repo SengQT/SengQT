@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate the profile README images in assets/ from public GitHub data (stdlib only)."""
+"""Profile README images (stdlib only).
+
+  build.py                         cards + activity graph into assets/ (daily workflow)
+  build.py status online|offline THEME_DIR OUT_DIR   fastfetch header for the `status` branch (laptop)
+  build.py stale OUT_DIR           mark the header offline if the laptop stopped reporting (workflow)
+"""
+import base64
 import datetime as dt
 import html
 import json
@@ -78,78 +84,104 @@ def level(c, peak):
     return min(4, 1 + int(3 * c / max(peak, 1)))
 
 
-def hero(total, repos):
-    logo = r"""                  -`
-                 .o+`
-                `ooo/
-               `+oooo:
-              `+oooooo:
-              -+oooooo+:
-            `/:-:++oooo+:
-           `/++++/+++++++:
-          `/++++++++++++++:
-         `/+++ooooooooooooo/`
-        ./ooosssso++osssssso+`
-       .oossssso-````/ossssss+`
-      -osssssso.      :ssssssso.
-     :osssssss/        osssso+++.
-    /ossssssss/        +ssssooo/-
-  `/ossssso+/:-        -:/+osssso+-
- `+sso+:-`                 `.-/+oso:
-`++:.                           `-/+/
-.`                                 `/""".split("\n")
-    info = [("", "sengqt@arch"), ("", "-----------"),
-            ("OS", "Arch Linux x86_64"), ("WM", "Hyprland"), ("Shell", "bash"), ("Terminal", "kitty"),
-            ("Languages", "Rust · Python · TypeScript"), ("Focus", "network security, dev tooling"),
-            ("Workflow", "AI-assisted, then reviewed by hand"),
-            ("Repos", f"{repos} maintained"), ("Activity", f"{total} contributions this year"),
-            ("Status", "503 · busy building")]
-    W, H, lh, t0 = 900, 448, 17, 1.4
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}" font-size="13" role="img" '
-           f'aria-label="sengqt@arch: fastfetch showing Arch Linux, Hyprland, Rust, Python, TypeScript">',
-           "<style>text{white-space:pre}"
-           ".f{opacity:0;animation:in .35s ease-out forwards}"
+# `fastfetch` on the laptop; live or private lines (uptime, memory/disk use, local IP, battery) left out
+FASTFETCH = [
+    ("OS", "Arch Linux x86_64"), ("Host", "ASUS TUF Gaming A17 FA706QM"), ("Kernel", "Linux 7.3.6-arch1-2"),
+    ("Packages", "1056 (pacman)"), ("Shell", "bash 5.3.20"), ("Display", "1920x1080 @ 144 Hz [Built-in]"),
+    ("Window Manager", "Hyprland 0.57.2 (Wayland)"), ("Terminal", "kitty"),
+    ("CPU", "AMD Ryzen 7 5800H (16) @ 4.46 GHz"), ("GPU 1", "NVIDIA GeForce RTX 3060 Laptop GPU [Discrete]"),
+    ("GPU 2", "AMD Radeon Vega Mobile Series [Integrated]"), ("Memory", "15.02 GiB"), ("Locale", "en_US.UTF-8"),
+]
+STALE_AFTER = 20 * 60  # no heartbeat for this long -> shown offline
+
+
+def read_theme(theme_dir):
+    """{name, bg, fg, c: [color0..15]} from a sakura-themes folder (theme.conf + kitty.conf)."""
+    kitty = dict(re.findall(r"^(\w+)\s+(#[0-9a-fA-F]{6})", open(os.path.join(theme_dir, "kitty.conf")).read(), re.M))
+    name = re.search(r'^NAME="([^"]+)"', open(os.path.join(theme_dir, "theme.conf")).read(), re.M).group(1)
+    return {"name": name, "bg": kitty["background"], "fg": kitty["foreground"],
+            "c": [kitty[f"color{i}"] for i in range(16)]}
+
+
+def picture():
+    """Your own picture for the logo slot, like kitty-greeting.sh does; none -> text only."""
+    for ext, mime in (("png", "png"), ("jpg", "jpeg"), ("jpeg", "jpeg"), ("webp", "webp")):
+        p = os.path.join(OUT, f"fastfetch.{ext}")
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                return f"data:image/{mime};base64," + base64.b64encode(f.read()).decode()
+    return None
+
+
+def hero(t, online, seen):
+    """The kitty window running fastfetch, in theme t, with the online / last-seen status."""
+    c, fg = t["c"], t["fg"]
+    lh, cw, t0 = 19, 7.82, 1.4
+    rows = 2 + len(FASTFETCH) + 3  # title, separator, modules, break, 2 colour rows
+    img = picture()
+    pw = rows * 2 * cw if img else 0  # fastfetch sizes the picture in cells: height = lines, width = 2x
+    ix = 28 + (pw + 3 * cw if img else 0)
+    W, H = 900, 92 + rows * lh + 40
+    status = (f'<tspan fill="{c[2]}">●</tspan> online' if online else f"○ offline · last seen {esc(seen)}")
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+           f'font-family="{FONT}" font-size="13" role="img" aria-label="sengqt@sengqt running fastfetch in the '
+           f'{esc(t["name"])} theme, {"online" if online else "offline"}">',
+           "<style>text{white-space:pre}.f{opacity:0;animation:in .35s ease-out forwards}"
            "@keyframes in{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}"
            "@media (prefers-reduced-motion:reduce){.f{animation:none;opacity:1}}</style>",
-           f'<rect width="{W}" height="{H}" rx="12" fill="{BG}" stroke="{LINE}"/>',
-           f'<path d="M0 12a12 12 0 0 1 12-12h{W-24}a12 12 0 0 1 12 12v24H0z" fill="{PANEL}"/>',
-           f'<line x1="0" y1="36" x2="{W}" y2="36" stroke="{LINE}"/>']
-    for i in range(3):
-        out.append(f'<circle cx="{22+i*18}" cy="18" r="5" fill="{DIM}"/>')
-    out.append(f'<text x="{W/2}" y="22" fill="{MUTED}" text-anchor="middle">sengqt@arch: ~</text>')
-    # typed command, revealed one character at a time
-    cmd = "fastfetch"
-    cw = 7.82
-    steps = ";".join(str(round(i * cw, 1)) for i in range(len(cmd) + 1))
-    out += [f'<clipPath id="t"><rect x="{28+16*cw}" y="50" width="0" height="20">'
+           f'<rect width="{W}" height="{H}" rx="12" fill="{t["bg"]}" stroke="#fff" stroke-opacity=".08"/>',
+           f'<path d="M0 12a12 12 0 0 1 12-12h{W-24}a12 12 0 0 1 12 12v24H0z" fill="{c[0]}"/>']
+    out += [f'<circle cx="{22+i*18}" cy="18" r="5" fill="{c[8]}"/>' for i in range(3)]
+    out += [f'<text x="{W/2}" y="22" fill="{c[8]}" text-anchor="middle">kitty · {esc(t["name"])}</text>',
+            f'<text x="{W-20}" y="22" fill="{c[8] if not online else fg}" text-anchor="end">{status}</text>']
+    prompt = "[sengqt@sengqt ~]$ "
+    steps = ";".join(str(round(i * cw, 1)) for i in range(len("fastfetch") + 1))
+    out += [f'<clipPath id="t"><rect x="{28+len(prompt)*cw:.1f}" y="50" width="0" height="20">'
             f'<animate attributeName="width" values="{steps}" dur=".9s" begin=".3s" fill="freeze" calcMode="discrete"/>'
             "</rect></clipPath>",
-            f'<text x="28" y="64"><tspan fill="{ACCENT}">sengqt@arch</tspan><tspan fill="{MUTED}"> ~ $ </tspan></text>',
-            f'<text x="{28+16*cw}" y="64" fill="{TEXT}" clip-path="url(#t)">{cmd}</text>']
-    for i, row in enumerate(logo):
-        out.append(f'<text class="f" style="animation-delay:{t0+i*0.03:.2f}s" x="28" y="{92+i*lh}" '
-                   f'fill="{ACCENT}">{esc(row)}</text>')
-    for i, (k, v) in enumerate(info):
-        y, d = 92 + i * (lh + 4), t0 + 0.4 + i * 0.12
-        if not k:
-            out.append(f'<text class="f" style="animation-delay:{d:.2f}s" x="370" y="{y}" '
-                       f'fill="{ACCENT if i == 0 else DIM}" font-weight="700">{esc(v)}</text>')
-        else:
-            out.append(f'<text class="f" style="animation-delay:{d:.2f}s" x="370" y="{y}">'
-                       f'<tspan fill="{ACCENT}" font-weight="700">{esc(k)}</tspan>'
-                       f'<tspan x="470" fill="{TEXT}">{esc(v)}</tspan></text>')
-    d = t0 + 0.4 + len(info) * 0.12
-    y = 92 + len(info) * (lh + 4) + 4
-    for i, c in enumerate([BG, "#e06c75", "#98c379", "#e5c07b", ACCENT, "#c678dd", "#56b6c2", TEXT]):
-        out.append(f'<rect class="f" style="animation-delay:{d:.2f}s" x="{370+i*26}" y="{y}" '
-                   f'width="24" height="14" rx="2" fill="{c}" stroke="{LINE}"/>')
-    py = 92 + len(logo) * lh + 8
-    out += [f'<text class="f" style="animation-delay:{d+.2:.2f}s" x="28" y="{py}">'
-            f'<tspan fill="{ACCENT}">sengqt@arch</tspan><tspan fill="{MUTED}"> ~ $ </tspan></text>',
-            f'<rect class="f" style="animation-delay:{d+.2:.2f}s" x="{28+16*cw}" y="{py-12}" width="8" height="15" fill="{TEXT}">'
-            '<animate attributeName="fill-opacity" values="1;1;0;0" dur="1.1s" repeatCount="indefinite"/></rect>',
+            f'<text x="28" y="64" fill="{fg}">{prompt}</text>',
+            f'<text x="{28+len(prompt)*cw:.1f}" y="64" fill="{fg}" clip-path="url(#t)">fastfetch</text>']
+    if img:
+        out += [f'<clipPath id="p"><rect x="28" y="79" width="{pw:.0f}" height="{rows*lh}" rx="6"/></clipPath>',
+                f'<image class="f" style="animation-delay:{t0}s" href="{img}" x="28" y="79" width="{pw:.0f}" '
+                f'height="{rows*lh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#p)"/>']
+
+    def line(i, body):
+        return f'<g class="f" style="animation-delay:{t0+.2+i*.09:.2f}s">{body}</g>'
+
+    def y(i):
+        return 92 + i * lh
+
+    # fastfetch colours from config.jsonc: title "95" = color13, keys "91" = color9, values foreground
+    out.append(line(0, f'<text x="{ix:.1f}" y="{y(0)}" font-weight="700"><tspan fill="{c[13]}">sengqt</tspan>'
+                       f'<tspan fill="{fg}">@</tspan><tspan fill="{c[13]}">sengqt</tspan></text>'))
+    out.append(line(1, f'<text x="{ix:.1f}" y="{y(1)}" fill="{fg}">-------------</text>'))
+    for i, (k, v) in enumerate(FASTFETCH, start=2):
+        out.append(line(i, f'<text x="{ix:.1f}" y="{y(i)}"><tspan fill="{c[9]}" font-weight="700">{esc(k)}</tspan>'
+                           f'<tspan fill="{fg}">: {esc(v)}</tspan></text>'))
+    blocks = "".join(f'<rect x="{ix + col*3*cw:.1f}" y="{y(len(FASTFETCH) + 3 + r) - 13}" width="{3*cw:.1f}" '
+                     f'height="{lh}" fill="{c[r*8+col]}"/>' for r in range(2) for col in range(8))
+    out.append(line(len(FASTFETCH) + 3, blocks))
+    py = H - 20
+    out += [f'<g class="f" style="animation-delay:{t0+1.8:.2f}s"><text x="28" y="{py}" fill="{fg}">{prompt}</text></g>',
+            f'<rect x="{28+len(prompt)*cw:.1f}" y="{py-12}" width="8" height="15" fill="{fg}" fill-opacity="0">'
+            '<animate attributeName="fill-opacity" values="0;1;1;0;0" keyTimes="0;.01;.5;.51;1" dur="1.1s" '
+            f'begin="{t0+1.8}s" repeatCount="indefinite"/></rect>',
             "</svg>"]
     return "\n".join(out)
+
+
+def write_status(out_dir, theme, online, ts):
+    seen = dt.datetime.fromtimestamp(ts).astimezone().strftime("%-d %b %H:%M %Z")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "hero.svg"), "w") as f:
+        f.write(hero(theme, online, seen) + "\n")
+    with open(os.path.join(out_dir, "state.json"), "w") as f:
+        json.dump({"theme": theme, "online": online, "ts": ts, "seen": seen}, f)
+
+
+def is_stale(state, now):
+    return state["online"] and now - state["ts"] > STALE_AFTER
 
 
 def card(name, desc, langs, commits, pushed, wide):
@@ -245,6 +277,9 @@ def self_check():
     assert streaks({"a": 1, "b": 1, "c": 0}) == (2, 2)  # empty today keeps the streak
     assert streaks({"a": 1, "b": 0, "c": 0}) == (0, 1)
     assert [level(c, 8) for c in (0, 1, 4, 8)] == [0, 1, 2, 4]
+    assert is_stale({"online": True, "ts": 0}, STALE_AFTER + 1)
+    assert not is_stale({"online": True, "ts": 0}, STALE_AFTER)
+    assert not is_stale({"online": False, "ts": 0}, 10**9)
 
 
 def main():
@@ -253,7 +288,7 @@ def main():
     if len(days) < 300:
         sys.exit(f"calendar parse failed: only {len(days)} days found")
     os.makedirs(OUT, exist_ok=True)
-    files = {"hero.svg": hero(sum(days.values()), len(PROJECTS)), "activity.svg": graph(days)}
+    files = {"activity.svg": graph(days)}
     for i, (repo, name, desc) in enumerate(PROJECTS):
         meta = get(f"https://api.github.com/repos/{USER}/{repo}")
         langs = get(f"https://api.github.com/repos/{USER}/{repo}/languages")
@@ -265,5 +300,19 @@ def main():
     print("wrote", ", ".join(files), f"| {sum(days.values())} contributions")
 
 
+def status_main(args):
+    self_check()
+    if args[0] == "stale":  # prints "changed" when it rewrote the header as offline
+        path = os.path.join(args[1], "state.json")
+        state = json.load(open(path))
+        if is_stale(state, dt.datetime.now().timestamp()):
+            write_status(args[1], state["theme"], False, state["ts"])
+            print("changed")
+        return
+    if len(args) != 4 or args[1] not in ("online", "offline"):
+        sys.exit(__doc__)
+    write_status(args[3], read_theme(args[2]), args[1] == "online", dt.datetime.now().timestamp())
+
+
 if __name__ == "__main__":
-    main()
+    status_main(sys.argv[1:]) if sys.argv[1:] else main()

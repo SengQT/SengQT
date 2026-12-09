@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="sengqt@arch running fastfetch: Arch Linux, Hyprland, Rust, Python, TypeScript, network security" />
+<img src="https://raw.githubusercontent.com/SengQT/SengQT/status/hero.svg" width="100%" alt="sengqt@sengqt running fastfetch in my current terminal theme, with online status" />
 
 ### About
 
