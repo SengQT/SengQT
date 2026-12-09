@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="443" height="142" viewBox="0 0 443 142" font-family="ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace" font-size="13" role="img" aria-label="AoooTerminalErrorSound: Plays a sound clip every time a terminal command exits non-zero.">
+<style>.b{transform-origin:left;animation:g .9s cubic-bezier(.2,.7,.2,1) both}@keyframes g{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>
+<rect x=".5" y=".5" width="442" height="141" rx="10" fill="#0b0f14" stroke="#1e2731"/>
+<rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
+<text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">AoooTerminalErrorSound</text>
+<text x="421" y="32" fill="#7d8794" text-anchor="end">22 commits · Apr 2026</text>
+<text x="22" y="60" fill="#7d8794">Plays a sound clip every time a terminal</text>
+<text x="22" y="79" fill="#7d8794">command exits non-zero.</text>
+<g class="b"><rect x="22" y="96" width="399" height="6" rx="3" fill="#1e2731"/>
+<rect x="22.0" y="96" width="288.8" height="6" fill="#3178c6"/>
+<rect x="310.8" y="96" width="110.2" height="6" fill="#f1e05a"/>
+</g>
+<circle cx="26" cy="118" r="4" fill="#3178c6"/>
+<text x="35" y="122" fill="#d4dae1">TypeScript 72%</text>
+<circle cx="157.2" cy="118" r="4" fill="#f1e05a"/>
+<text x="166.2" y="122" fill="#d4dae1">JavaScript 28%</text>
+</svg>
