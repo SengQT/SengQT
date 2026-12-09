@@ -3,7 +3,7 @@
 <rect x=".5" y=".5" width="899" height="141" rx="10" fill="#0b0f14" stroke="#1e2731"/>
 <rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
 <text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">dotfiles-rework</text>
-<text x="878" y="32" fill="#7d8794" text-anchor="end">38 commits · Dec 2026</text>
+<text x="878" y="32" fill="#7d8794" text-anchor="end">39 commits · Dec 2026</text>
 <text x="22" y="60" fill="#7d8794">A complete Hyprland desktop for Arch Linux: login and lock screens, bar, dock, 6 switchable themes</text>
 <text x="22" y="79" fill="#7d8794">and a Wi-Fi panel. Helpers ported from Python to Rust, one-script installer.</text>
 <g class="b"><rect x="22" y="96" width="856" height="6" rx="3" fill="#1e2731"/>
