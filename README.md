@@ -2,7 +2,13 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=22&duration=2800&pause=900&color=E6EDF3&vCenter=true&width=520&lines=sengqt+%40+arch+~+%24+whoami;writes+small+tools+in+Rust+%26+Python;503+%E2%80%94+busy+committing" alt="whoami" />
 </a>
 
+```
+$ cat about.md
+```
+
 I build small tools in Rust, Python and TypeScript, mostly around network security and my own Arch + Hyprland setup.
+
+I work fast with AI-assisted development to prototype ideas, then slow down to check what it produced and question the approach. When the first solution works, I still look for a simpler or more reliable one before settling.
 
 ```
 $ ls ~/maintained
@@ -18,10 +24,7 @@ $ ls ~/maintained
 $ git log --graph --all
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SengQT/SengQT/output/snake-dark.svg" />
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/SengQT/SengQT/output/snake.svg" />
-</picture>
+<img src="https://ghchart.rshah.org/SengQT" alt="SengQT contribution graph" width="100%" />
 
 <img src="https://streak-stats.demolab.com?user=SengQT&background=00000000&hide_border=true&ring=E6EDF3&fire=E6EDF3&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=8B949E&sideLabels=8B949E&dates=6E7681&stroke=30363D" alt="streak" height="165" />
 
