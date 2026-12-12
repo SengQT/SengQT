@@ -5,7 +5,7 @@
 <text x="24" y="64" fill="#7d8794" font-size="12">contributions, last 12 months</text>
 <text x="324" y="40" fill="#d4dae1" font-size="22" font-weight="700">3d</text>
 <text x="324" y="64" fill="#7d8794" font-size="12">longest streak, 12 months</text>
-<text x="624" y="40" fill="#d4dae1" font-size="22" font-weight="700">3d</text>
+<text x="624" y="40" fill="#d4dae1" font-size="22" font-weight="700">0d</text>
 <text x="624" y="64" fill="#7d8794" font-size="12">current streak</text>
 <rect x="52" y="110" width="12" height="12" rx="3" fill="#151c24"><title>0 on 2025-12-07</title></rect>
 <text x="52" y="102" fill="#7d8794">Dec</text>
@@ -390,6 +390,7 @@
 <rect class="c" style="animation-delay:1.60s" x="832" y="155" width="12" height="12" rx="3" fill="#0f5f93"><title>8 on 2026-12-09</title></rect>
 <rect class="c" style="animation-delay:1.60s" x="832" y="170" width="12" height="12" rx="3" fill="#0d3b5c"><title>6 on 2026-12-10</title></rect>
 <rect x="832" y="185" width="12" height="12" rx="3" fill="#151c24"><title>0 on 2026-12-11</title></rect>
+<rect x="832" y="200" width="12" height="12" rx="3" fill="#151c24"><title>0 on 2026-12-12</title></rect>
 <text x="18" y="135" fill="#4a5461">Mon</text>
 <text x="18" y="165" fill="#4a5461">Wed</text>
 <text x="18" y="195" fill="#4a5461">Fri</text>
