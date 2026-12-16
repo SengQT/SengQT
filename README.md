@@ -2,7 +2,7 @@
 
 ### About
 
-I build small tools in Rust, Python and TypeScript, mostly around network security and my own Arch + Hyprland setup.
+I build small tools in Rust, Python and TypeScript, mostly around network security and my own Arch + Hyprland setup. I like to automate tasks, from my desktop to a self-hosted homelab.
 
 I work fast with AI-assisted development to prototype ideas, then slow down to check what it produced and question the approach. When the first solution works, I still look for a simpler or more reliable one before settling.
 
@@ -11,6 +11,7 @@ I work fast with AI-assisted development to prototype ideas, then slow down to c
 <a href="https://github.com/SengQT/sakura-dotfiles-rework-by-seng"><img src="assets/card-dotfiles-rework.svg" width="100%" alt="dotfiles-rework: a complete Hyprland desktop for Arch Linux" /></a>
 <a href="https://github.com/SengQT/AoooTerminalErrorSound"><img src="assets/card-AoooTerminalErrorSound.svg" width="49.5%" alt="AoooTerminalErrorSound: plays a sound when a terminal command fails" /></a>
 <a href="https://github.com/SengQT/NetworkTools"><img src="assets/card-NetworkTools.svg" width="49.5%" alt="NetworkTools: multi-threaded port scanner" /></a>
+<a href="https://github.com/SengQT/Homelab"><img src="assets/card-Homelab.svg" width="49.5%" alt="Homelab: self-hosted Docker stacks on a Tailscale-only Arch box" /></a>
 
 ### Activity
 

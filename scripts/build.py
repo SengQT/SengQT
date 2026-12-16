@@ -36,6 +36,9 @@ PROJECTS = [
      "Plays a sound clip every time a terminal command exits non-zero."),
     ("NetworkTools", "NetworkTools",
      "Multi-threaded port scanner: full 65535 range, JSON reports, zero dependencies."),
+    ("Homelab", "Homelab",
+     "Self-hosted Docker stacks on a Tailscale-only Arch box: media, notes, notifications and "
+     "monitoring. Sanitized configs, secrets never committed."),
 ]
 
 
