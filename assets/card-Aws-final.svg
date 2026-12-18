@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="161" viewBox="0 0 900 161" font-family="ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace" font-size="13" role="img" aria-label="Aws-final: School final project: track company equipment taken to events. Installable PWA that scans barcodes to check out, verify and return items; admin dashboard catches what is overdue or missing. Next.js, TypeScript, PostgreSQL on AWS RDS, S3, Amplify.">
+<style>.b{transform-origin:left;animation:g .9s cubic-bezier(.2,.7,.2,1) both}@keyframes g{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>
+<rect x=".5" y=".5" width="899" height="160" rx="10" fill="#0b0f14" stroke="#1e2731"/>
+<rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
+<text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">Aws-final</text>
+<text x="878" y="32" fill="#7d8794" text-anchor="end">63 commits · Dec 2026</text>
+<text x="22" y="60" fill="#7d8794">School final project: track company equipment taken to events. Installable PWA that scans barcodes</text>
+<text x="22" y="79" fill="#7d8794">to check out, verify and return items; admin dashboard catches what is overdue or missing. Next.js,</text>
+<text x="22" y="98" fill="#7d8794">TypeScript, PostgreSQL on AWS RDS, S3, Amplify.</text>
+<g class="b"><rect x="22" y="115" width="856" height="6" rx="3" fill="#1e2731"/>
+<rect x="22.0" y="115" width="806.6" height="6" fill="#3178c6"/>
+<rect x="828.6" y="115" width="40.5" height="6" fill="#f1e05a"/>
+<rect x="869.1" y="115" width="8.9" height="6" fill="#8a63d2"/>
+</g>
+<circle cx="26" cy="137" r="4" fill="#3178c6"/>
+<text x="35" y="141" fill="#d4dae1">TypeScript 94%</text>
+<circle cx="157.2" cy="137" r="4" fill="#f1e05a"/>
+<text x="166.2" y="141" fill="#d4dae1">JavaScript 5%</text>
+<circle cx="280.59999999999997" cy="137" r="4" fill="#8a63d2"/>
+<text x="289.59999999999997" y="141" fill="#d4dae1">CSS 1%</text>
+</svg>

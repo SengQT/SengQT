@@ -27,11 +27,16 @@ FONT = "ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace"
 LANG_COLORS = {"Rust": "#dea584", "Python": "#3572a5", "Shell": "#89e051", "Lua": "#4b6cd1",
                "CSS": "#8a63d2", "TypeScript": "#3178c6", "JavaScript": "#f1e05a"}
 
-# (repo, display name, description) - descriptions kept here so the cards read the same everywhere
+# (repo, display name, description) - descriptions kept here so the cards read the same everywhere.
+# repo is "name" under USER or "owner/name"; the first two cards are full width.
 PROJECTS = [
     ("sakura-dotfiles-rework-by-seng", "dotfiles-rework",
      "A complete Hyprland desktop for Arch Linux: login and lock screens, bar, dock, 6 switchable "
      "themes and a Wi-Fi panel. Helpers ported from Python to Rust, one-script installer."),
+    ("STEP-Projects/Aws-final", "Aws-final",
+     "School final project: track company equipment taken to events. Installable PWA that scans "
+     "barcodes to check out, verify and return items; admin dashboard catches what is overdue or missing. "
+     "Next.js, TypeScript, PostgreSQL on AWS RDS, S3, Amplify."),
     ("AoooTerminalErrorSound", "AoooTerminalErrorSound",
      "Plays a sound clip every time a terminal command exits non-zero."),
     ("NetworkTools", "NetworkTools",
@@ -276,8 +281,12 @@ def graph(days):
     return "\n".join(out)
 
 
+def full_name(repo):
+    return repo if "/" in repo else f"{USER}/{repo}"
+
+
 def commit_count(repo):
-    body, headers = get(f"https://api.github.com/repos/{USER}/{repo}/commits?per_page=1", raw=True)
+    body, headers = get(f"https://api.github.com/repos/{full_name(repo)}/commits?per_page=1", raw=True)
     m = re.search(r'page=(\d+)>; rel="last"', headers.get("Link", ""))
     return int(m.group(1)) if m else len(json.loads(body))
 
@@ -297,6 +306,7 @@ def self_check():
     assert is_stale({"online": True, "ts": 0}, STALE_AFTER + 1)
     assert not is_stale({"online": True, "ts": 0}, STALE_AFTER)
     assert not is_stale({"online": False, "ts": 0}, 10**9)
+    assert full_name("a/b") == "a/b" and full_name("b") == f"{USER}/b"
 
 
 def main():
@@ -307,10 +317,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     files = {"activity.svg": graph(days)}
     for i, (repo, name, desc) in enumerate(PROJECTS):
-        meta = get(f"https://api.github.com/repos/{USER}/{repo}")
-        langs = get(f"https://api.github.com/repos/{USER}/{repo}/languages")
+        meta = get(f"https://api.github.com/repos/{full_name(repo)}")
+        langs = get(f"https://api.github.com/repos/{full_name(repo)}/languages")
         pushed = dt.datetime.fromisoformat(meta["pushed_at"].replace("Z", "+00:00")).strftime("%b %Y")
-        files[f"card-{name}.svg"] = card(name, desc, langs, commit_count(repo), pushed, wide=i == 0)
+        files[f"card-{name}.svg"] = card(name, desc, langs, commit_count(repo), pushed, wide=i < 2)
     for fname, svg in files.items():
         with open(os.path.join(OUT, fname), "w") as f:
             f.write(svg + "\n")
