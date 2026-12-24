@@ -2,7 +2,7 @@
 """Profile README images (stdlib only).
 
   build.py                         cards + activity graph into assets/ (daily workflow)
-  build.py status online|offline THEME_DIR OUT_DIR [SONG]   fastfetch header for the `status` branch
+  build.py status cooking|online|offline THEME_DIR OUT_DIR [SONG]   fastfetch header for the `status` branch
                                    (laptop); SONG is "artist<TAB>title" from playerctl
   build.py stale OUT_DIR           mark the header offline if the laptop stopped reporting (workflow)
 """
@@ -37,6 +37,9 @@ PROJECTS = [
      "School final project: track company equipment taken to events. Installable PWA that scans "
      "barcodes to check out, verify and return items; admin dashboard catches what is overdue or missing. "
      "Next.js, TypeScript, PostgreSQL on AWS RDS, S3, Amplify."),
+    ("codexandria", "Codexandria",
+     "VS Code extension with offline beginner guides on writing code and building apps in 15 languages, "
+     "plus starter projects and search over your own docs."),
     ("AoooTerminalErrorSound", "AoooTerminalErrorSound",
      "Plays a sound clip every time a terminal command exits non-zero."),
     ("NetworkTools", "NetworkTools",
@@ -122,8 +125,8 @@ def picture():
     return None
 
 
-def hero(t, online, seen, song=None):
-    """The kitty window running fastfetch, in theme t, with the online / last-seen status."""
+def hero(t, online, seen, song=None, cooking=False):
+    """The kitty window running fastfetch, in theme t, with the cooking / online / last-seen status."""
     c, fg = t["c"], t["fg"]
     lh, cw, t0 = 19, 7.82, 1.4
     mods = list(FASTFETCH)
@@ -136,10 +139,11 @@ def hero(t, online, seen, song=None):
     pw = rows * 2 * cw if img else 0  # fastfetch sizes the picture in cells: height = lines, width = 2x
     ix = 28 + (pw + 3 * cw if img else 0)
     W, H = 900, 92 + rows * lh + 40
-    status = (f'<tspan fill="{c[2]}">●</tspan> online' if online else f"○ offline · last seen {esc(seen)}")
+    label = "cooking" if cooking else "online" if online else "offline"
+    status = (f'<tspan fill="{c[3 if cooking else 2]}">●</tspan> {label}' if online else f"○ offline · last seen {esc(seen)}")
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
            f'font-family="{FONT}" font-size="13" role="img" aria-label="sengqt@sengqt running fastfetch in the '
-           f'{esc(t["name"])} theme, {"online" if online else "offline"}">',
+           f'{esc(t["name"])} theme, {label}">',
            "<style>text{white-space:pre}.f{opacity:0;animation:in .35s ease-out forwards}"
            "@keyframes in{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}"
            "@media (prefers-reduced-motion:reduce){.f{animation:none;opacity:1}}</style>",
@@ -193,11 +197,11 @@ def hero(t, online, seen, song=None):
     return "\n".join(out)
 
 
-def write_status(out_dir, theme, online, ts, song=None):
+def write_status(out_dir, theme, online, ts, song=None, cooking=False):
     seen = dt.datetime.fromtimestamp(ts).astimezone().strftime("%-d %b %H:%M %Z")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "hero.svg"), "w") as f:
-        f.write(hero(theme, online, seen, song) + "\n")
+        f.write(hero(theme, online, seen, song, cooking) + "\n")
     with open(os.path.join(out_dir, "state.json"), "w") as f:
         json.dump({"theme": theme, "online": online, "ts": ts, "seen": seen, "song": song}, f)
 
@@ -336,10 +340,11 @@ def status_main(args):
             write_status(args[1], state["theme"], False, state["ts"])
             print("changed")
         return
-    if len(args) not in (4, 5) or args[1] not in ("online", "offline"):
+    if len(args) not in (4, 5) or args[1] not in ("cooking", "online", "offline"):
         sys.exit(__doc__)
     song = tuple(args[4].split("\t", 1)) if len(args) == 5 and "\t" in args[4] else None
-    write_status(args[3], read_theme(args[2]), args[1] == "online", dt.datetime.now().timestamp(), song)
+    write_status(args[3], read_theme(args[2]), args[1] != "offline", dt.datetime.now().timestamp(), song,
+                 cooking=args[1] == "cooking")
 
 
 if __name__ == "__main__":
