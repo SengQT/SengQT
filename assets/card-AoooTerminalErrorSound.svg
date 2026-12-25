@@ -3,15 +3,18 @@
 <rect x=".5" y=".5" width="442" height="141" rx="10" fill="#0b0f14" stroke="#1e2731"/>
 <rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
 <text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">AoooTerminalErrorSound</text>
-<text x="421" y="32" fill="#7d8794" text-anchor="end">22 commits · Apr 2026</text>
+<text x="421" y="32" fill="#7d8794" text-anchor="end">38 commits · Dec 2026</text>
 <text x="22" y="60" fill="#7d8794">Plays a sound clip every time a terminal</text>
 <text x="22" y="79" fill="#7d8794">command exits non-zero.</text>
 <g class="b"><rect x="22" y="96" width="399" height="6" rx="3" fill="#1e2731"/>
-<rect x="22.0" y="96" width="288.8" height="6" fill="#3178c6"/>
-<rect x="310.8" y="96" width="110.2" height="6" fill="#f1e05a"/>
+<rect x="22.0" y="96" width="346.4" height="6" fill="#3178c6"/>
+<rect x="368.4" y="96" width="47.3" height="6" fill="#f1e05a"/>
+<rect x="415.7" y="96" width="5.3" height="6" fill="#89e051"/>
 </g>
 <circle cx="26" cy="118" r="4" fill="#3178c6"/>
-<text x="35" y="122" fill="#d4dae1">TypeScript 72%</text>
+<text x="35" y="122" fill="#d4dae1">TypeScript 87%</text>
 <circle cx="157.2" cy="118" r="4" fill="#f1e05a"/>
-<text x="166.2" y="122" fill="#d4dae1">JavaScript 28%</text>
+<text x="166.2" y="122" fill="#d4dae1">JavaScript 12%</text>
+<circle cx="288.4" cy="118" r="4" fill="#89e051"/>
+<text x="297.4" y="122" fill="#d4dae1">Shell 1%</text>
 </svg>

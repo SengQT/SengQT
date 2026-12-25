@@ -3,20 +3,20 @@
 <rect x=".5" y=".5" width="442" height="179" rx="10" fill="#0b0f14" stroke="#1e2731"/>
 <rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
 <text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">Homelab</text>
-<text x="421" y="32" fill="#7d8794" text-anchor="end">1 commits · Dec 2026</text>
+<text x="421" y="32" fill="#7d8794" text-anchor="end">2 commits · Dec 2026</text>
 <text x="22" y="60" fill="#7d8794">Self-hosted Docker stacks on a Tailscale-only</text>
 <text x="22" y="79" fill="#7d8794">Arch box: media, notes, notifications and</text>
 <text x="22" y="98" fill="#7d8794">monitoring. Sanitized configs, secrets never</text>
 <text x="22" y="117" fill="#7d8794">committed.</text>
 <g class="b"><rect x="22" y="134" width="399" height="6" rx="3" fill="#1e2731"/>
-<rect x="22.0" y="134" width="356.3" height="6" fill="#3572a5"/>
-<rect x="378.3" y="134" width="32.7" height="6" fill="#89e051"/>
-<rect x="410.9" y="134" width="10.1" height="6" fill="#7d8794"/>
+<rect x="22.0" y="134" width="339.7" height="6" fill="#3572a5"/>
+<rect x="361.7" y="134" width="49.7" height="6" fill="#89e051"/>
+<rect x="411.4" y="134" width="9.6" height="6" fill="#7d8794"/>
 </g>
 <circle cx="26" cy="156" r="4" fill="#3572a5"/>
-<text x="35" y="160" fill="#d4dae1">Python 89%</text>
+<text x="35" y="160" fill="#d4dae1">Python 85%</text>
 <circle cx="126.0" cy="156" r="4" fill="#89e051"/>
-<text x="135.0" y="160" fill="#d4dae1">Shell 8%</text>
-<circle cx="210.4" cy="156" r="4" fill="#7d8794"/>
-<text x="219.4" y="160" fill="#d4dae1">Dockerfile 3%</text>
+<text x="135.0" y="160" fill="#d4dae1">Shell 12%</text>
+<circle cx="218.2" cy="156" r="4" fill="#7d8794"/>
+<text x="227.2" y="160" fill="#d4dae1">Dockerfile 2%</text>
 </svg>
