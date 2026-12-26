@@ -3,25 +3,25 @@
 <rect x=".5" y=".5" width="899" height="141" rx="10" fill="#0b0f14" stroke="#1e2731"/>
 <rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
 <text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">dotfiles-rework</text>
-<text x="878" y="32" fill="#7d8794" text-anchor="end">67 commits · Dec 2026</text>
+<text x="878" y="32" fill="#7d8794" text-anchor="end">70 commits · Dec 2026</text>
 <text x="22" y="60" fill="#7d8794">A complete Hyprland desktop for Arch Linux: login and lock screens, bar, dock, 6 switchable themes</text>
 <text x="22" y="79" fill="#7d8794">and a Wi-Fi panel. Helpers ported from Python to Rust, one-script installer.</text>
 <g class="b"><rect x="22" y="96" width="856" height="6" rx="3" fill="#1e2731"/>
-<rect x="22.0" y="96" width="328.4" height="6" fill="#dea584"/>
-<rect x="350.4" y="96" width="158.7" height="6" fill="#3572a5"/>
-<rect x="509.0" y="96" width="150.1" height="6" fill="#89e051"/>
-<rect x="659.1" y="96" width="83.9" height="6" fill="#7d8794"/>
-<rect x="743.1" y="96" width="74.0" height="6" fill="#4b6cd1"/>
-<rect x="817.1" y="96" width="60.9" height="6" fill="#8a63d2"/>
+<rect x="22.0" y="96" width="317.7" height="6" fill="#dea584"/>
+<rect x="339.7" y="96" width="165.7" height="6" fill="#89e051"/>
+<rect x="505.3" y="96" width="153.5" height="6" fill="#3572a5"/>
+<rect x="658.8" y="96" width="88.4" height="6" fill="#7d8794"/>
+<rect x="747.2" y="96" width="71.8" height="6" fill="#4b6cd1"/>
+<rect x="819.1" y="96" width="58.9" height="6" fill="#8a63d2"/>
 </g>
 <circle cx="26" cy="118" r="4" fill="#dea584"/>
-<text x="35" y="122" fill="#d4dae1">Rust 38%</text>
-<circle cx="110.4" cy="118" r="4" fill="#3572a5"/>
-<text x="119.4" y="122" fill="#d4dae1">Python 19%</text>
-<circle cx="210.4" cy="118" r="4" fill="#89e051"/>
-<text x="219.4" y="122" fill="#d4dae1">Shell 18%</text>
+<text x="35" y="122" fill="#d4dae1">Rust 37%</text>
+<circle cx="110.4" cy="118" r="4" fill="#89e051"/>
+<text x="119.4" y="122" fill="#d4dae1">Shell 19%</text>
+<circle cx="202.60000000000002" cy="118" r="4" fill="#3572a5"/>
+<text x="211.60000000000002" y="122" fill="#d4dae1">Python 18%</text>
 <circle cx="302.6" cy="118" r="4" fill="#7d8794"/>
 <text x="311.6" y="122" fill="#d4dae1">QML 10%</text>
 <circle cx="379.20000000000005" cy="118" r="4" fill="#4b6cd1"/>
-<text x="388.20000000000005" y="122" fill="#d4dae1">Lua 9%</text>
+<text x="388.20000000000005" y="122" fill="#d4dae1">Lua 8%</text>
 </svg>
