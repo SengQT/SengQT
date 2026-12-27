@@ -103,8 +103,8 @@ def level(c, peak):
 
 # `fastfetch` on the laptop; live or private lines (uptime, memory/disk use, local IP, battery) left out
 FASTFETCH = [
-    ("OS", "Arch Linux x86_64"), ("Host", "ASUS TUF Gaming A17 FA706QM"), ("Kernel", "Linux 7.3.6-arch1-2"),
-    ("Packages", "1056 (pacman)"), ("Shell", "bash 5.3.20"), ("Display", "1920x1080 @ 144 Hz [Built-in]"),
+    ("OS", "Arch Linux x86_64"), ("Host", "ASUS TUF Gaming A17 FA706QM"), ("Kernel", "Linux 7.3.11-arch1-2"),
+    ("Packages", "1111 (pacman)"), ("Shell", "bash 5.3.20"), ("Display", "1920x1080 @ 144 Hz [Built-in]"),
     ("Window Manager", "Hyprland 0.57.2 (Wayland)"), ("Terminal", "kitty"),
     ("CPU", "AMD Ryzen 7 5800H (16) @ 4.46 GHz"), ("GPU 1", "NVIDIA GeForce RTX 3060 Laptop GPU [Discrete]"),
     ("GPU 2", "AMD Radeon Vega Mobile Series [Integrated]"), ("Memory", "15.02 GiB"), ("Locale", "en_US.UTF-8"),
