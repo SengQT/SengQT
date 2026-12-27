@@ -6,7 +6,7 @@ After=network-online.target
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/bin/true
-ExecStop=%h/SengQT/scripts/presence.sh offline
+ExecStop=%h/Projects/SengQT/scripts/presence.sh offline
 
 [Install]
 WantedBy=default.target

@@ -4,4 +4,4 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=%h/SengQT/scripts/presence.sh online
+ExecStart=%h/Projects/SengQT/scripts/presence.sh online
