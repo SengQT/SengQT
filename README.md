@@ -12,6 +12,8 @@ I work fast with AI-assisted development to prototype ideas, then slow down to c
 <a href="https://github.com/STEP-Projects/Aws-final"><img src="assets/card-Aws-final.svg" width="100%" alt="Aws-final: school final project, equipment tracking PWA with barcode scanning on AWS" /></a>
 <a href="https://github.com/SengQT/codexandria"><img src="assets/card-Codexandria.svg" width="49.5%" alt="Codexandria: offline beginner coding guides inside VS Code" /></a>
 <a href="https://github.com/SengQT/Homelab"><img src="assets/card-Homelab.svg" width="49.5%" alt="Homelab: self-hosted Docker stacks on a Tailscale-only Arch box" /></a>
+<a href="https://github.com/SengQT/pinboard"><img src="assets/card-pinboard.svg" width="49.5%" alt="pinboard: a sticky note with to-dos for the Hyprland desktop" /></a>
+<a href="https://github.com/SengQT/days-left"><img src="assets/card-days-left.svg" width="49.5%" alt="days-left: yearly dates with the days left, for Hyprland" /></a>
 <a href="https://github.com/SengQT/AoooTerminalErrorSound"><img src="assets/card-AoooTerminalErrorSound.svg" width="49.5%" alt="AoooTerminalErrorSound: plays a sound when a terminal command fails" /></a>
 <a href="https://github.com/SengQT/NetworkTools"><img src="assets/card-NetworkTools.svg" width="49.5%" alt="NetworkTools: multi-threaded port scanner" /></a>
 

@@ -25,7 +25,7 @@ ACCENT = "#1793d1"  # Arch blue
 LEVELS = ["#151c24", "#0d3b5c", "#0f5f93", "#1584c4", "#5cc0f5"]
 FONT = "ui-monospace,'SFMono-Regular','JetBrains Mono',Menlo,Consolas,monospace"
 LANG_COLORS = {"Rust": "#dea584", "Python": "#3572a5", "Shell": "#89e051", "Lua": "#4b6cd1",
-               "CSS": "#8a63d2", "TypeScript": "#3178c6", "JavaScript": "#f1e05a"}
+               "CSS": "#8a63d2", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "QML": "#44a51c"}
 
 # (repo, display name, description) - descriptions kept here so the cards read the same everywhere.
 # repo is "name" under USER or "owner/name"; the first two cards are full width.
@@ -47,6 +47,11 @@ PROJECTS = [
     ("Homelab", "Homelab",
      "Self-hosted Docker stacks on a Tailscale-only Arch box: media, notes, notifications and "
      "monitoring. Sanitized configs, secrets never committed."),
+    ("pinboard", "pinboard",
+     "A sticky note pinned to the Hyprland desktop: tick off to-dos, keep a dated history and export it "
+     "to a spreadsheet."),
+    ("days-left", "days-left",
+     "Birthdays and other yearly dates with the days left, shown on Hyprland after login or opening the lid."),
 ]
 
 

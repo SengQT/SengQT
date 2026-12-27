@@ -3,14 +3,14 @@
 <rect x=".5" y=".5" width="899" height="141" rx="10" fill="#0b0f14" stroke="#1e2731"/>
 <rect x=".5" y="10" width="3" height="28" rx="1.5" fill="#1793d1"/>
 <text x="22" y="32" fill="#d4dae1" font-size="16" font-weight="700">dotfiles-rework</text>
-<text x="878" y="32" fill="#7d8794" text-anchor="end">73 commits · Dec 2026</text>
+<text x="878" y="32" fill="#7d8794" text-anchor="end">74 commits · Dec 2026</text>
 <text x="22" y="60" fill="#7d8794">A complete Hyprland desktop for Arch Linux: login and lock screens, bar, dock, 6 switchable themes</text>
 <text x="22" y="79" fill="#7d8794">and a Wi-Fi panel. Helpers ported from Python to Rust, one-script installer.</text>
 <g class="b"><rect x="22" y="96" width="856" height="6" rx="3" fill="#1e2731"/>
 <rect x="22.0" y="96" width="316.3" height="6" fill="#dea584"/>
 <rect x="338.3" y="96" width="165.0" height="6" fill="#89e051"/>
 <rect x="503.3" y="96" width="156.4" height="6" fill="#3572a5"/>
-<rect x="659.7" y="96" width="88.0" height="6" fill="#7d8794"/>
+<rect x="659.7" y="96" width="88.0" height="6" fill="#44a51c"/>
 <rect x="747.7" y="96" width="71.5" height="6" fill="#4b6cd1"/>
 <rect x="819.2" y="96" width="58.8" height="6" fill="#8a63d2"/>
 </g>
@@ -20,7 +20,7 @@
 <text x="119.4" y="122" fill="#d4dae1">Shell 19%</text>
 <circle cx="202.60000000000002" cy="118" r="4" fill="#3572a5"/>
 <text x="211.60000000000002" y="122" fill="#d4dae1">Python 18%</text>
-<circle cx="302.6" cy="118" r="4" fill="#7d8794"/>
+<circle cx="302.6" cy="118" r="4" fill="#44a51c"/>
 <text x="311.6" y="122" fill="#d4dae1">QML 10%</text>
 <circle cx="379.20000000000005" cy="118" r="4" fill="#4b6cd1"/>
 <text x="388.20000000000005" y="122" fill="#d4dae1">Lua 8%</text>
