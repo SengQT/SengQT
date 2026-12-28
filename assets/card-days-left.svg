@@ -8,15 +8,15 @@
 <text x="22" y="79" fill="#7d8794">left, shown on Hyprland after login or opening</text>
 <text x="22" y="98" fill="#7d8794">the lid.</text>
 <g class="b"><rect x="22" y="115" width="399" height="6" rx="3" fill="#1e2731"/>
-<rect x="22.0" y="115" width="332.3" height="6" fill="#44a51c"/>
-<rect x="354.3" y="115" width="50.4" height="6" fill="#f1e05a"/>
-<rect x="404.8" y="115" width="9.0" height="6" fill="#89e051"/>
-<rect x="413.8" y="115" width="7.2" height="6" fill="#4b6cd1"/>
+<rect x="22.0" y="115" width="337.4" height="6" fill="#44a51c"/>
+<rect x="359.4" y="115" width="41.3" height="6" fill="#f1e05a"/>
+<rect x="400.7" y="115" width="14.1" height="6" fill="#89e051"/>
+<rect x="414.8" y="115" width="6.2" height="6" fill="#4b6cd1"/>
 </g>
 <circle cx="26" cy="137" r="4" fill="#44a51c"/>
-<text x="35" y="141" fill="#d4dae1">QML 83%</text>
+<text x="35" y="141" fill="#d4dae1">QML 85%</text>
 <circle cx="102.6" cy="137" r="4" fill="#f1e05a"/>
-<text x="111.6" y="141" fill="#d4dae1">JavaScript 13%</text>
+<text x="111.6" y="141" fill="#d4dae1">JavaScript 10%</text>
 <circle cx="233.79999999999998" cy="137" r="4" fill="#89e051"/>
-<text x="242.79999999999998" y="141" fill="#d4dae1">Shell 2%</text>
+<text x="242.79999999999998" y="141" fill="#d4dae1">Shell 4%</text>
 </svg>

@@ -8,16 +8,16 @@
 <text x="22" y="79" fill="#7d8794">tick off to-dos, keep a dated history and</text>
 <text x="22" y="98" fill="#7d8794">export it to a spreadsheet.</text>
 <g class="b"><rect x="22" y="115" width="399" height="6" rx="3" fill="#1e2731"/>
-<rect x="22.0" y="115" width="274.2" height="6" fill="#44a51c"/>
-<rect x="296.2" y="115" width="52.6" height="6" fill="#3572a5"/>
-<rect x="348.8" y="115" width="46.2" height="6" fill="#f1e05a"/>
-<rect x="395.0" y="115" width="21.0" height="6" fill="#89e051"/>
-<rect x="416.0" y="115" width="5.0" height="6" fill="#4b6cd1"/>
+<rect x="22.0" y="115" width="280.5" height="6" fill="#44a51c"/>
+<rect x="302.5" y="115" width="48.3" height="6" fill="#3572a5"/>
+<rect x="350.8" y="115" width="36.9" height="6" fill="#f1e05a"/>
+<rect x="387.7" y="115" width="29.1" height="6" fill="#89e051"/>
+<rect x="416.8" y="115" width="4.2" height="6" fill="#4b6cd1"/>
 </g>
 <circle cx="26" cy="137" r="4" fill="#44a51c"/>
-<text x="35" y="141" fill="#d4dae1">QML 69%</text>
+<text x="35" y="141" fill="#d4dae1">QML 70%</text>
 <circle cx="102.6" cy="137" r="4" fill="#3572a5"/>
-<text x="111.6" y="141" fill="#d4dae1">Python 13%</text>
+<text x="111.6" y="141" fill="#d4dae1">Python 12%</text>
 <circle cx="202.6" cy="137" r="4" fill="#f1e05a"/>
-<text x="211.6" y="141" fill="#d4dae1">JavaScript 12%</text>
+<text x="211.6" y="141" fill="#d4dae1">JavaScript 9%</text>
 </svg>
